@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il business fa per te?</title>
+<meta name="claude:search" content="Un quiz di dieci domande che aiuta a capire se costruire un'attività propria può fare per te. Si risponde toccando una risposta alla volta e alla fine si ottiene un profilo con un consiglio sul prossimo passo. Pagina chiara e minimale, pensata per il link in bio di Instagram, con sezione di testimonianze.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calda e diretta, come Flavia che parla in camera. Zero hype.
+   IDEA: un biglietto scritto a mano tra amiche: una domanda alla volta.
+   PICTURE: la card del quiz stessa, grande, subito sotto il titolo.
+   COLOUR and TYPE: bianco, inchiostro quasi nero, un solo rosso (dal suo completo sul palco). Instrument Serif per i titoli, Inter per il resto.
+   LAYOUT: una colonna stretta da telefono, centrata anche su desktop. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--soft:light-dark(#f5f4f2,#1c1c1c);--line:light-dark(#e6e3df,#2c2c2c);--ink:light-dark(#151515,#f2f0ed);--mute:light-dark(#6b6762,#a29d97);--red:light-dark(#c8102e,#ff5a6e);--on:light-dark(#ffffff,#121212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:36px 0 8px;text-align:center}
+.who{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.av{width:36px;height:36px;border-radius:50%;background:var(--red);color:var(--on);display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:20px}
+.top h1{font-size:clamp(38px,9vw,52px);margin:20px 0 12px}
+.top h1 em{font-style:italic}
+.top p{margin:0 auto;max-width:30em;color:var(--mute)}
+</style>
+<header class="wrap top">
+  <div class="who"><span class="av">F</span><span>Flavia Coman</span></div>
+  <h1>Il mondo del business <em>fa per te?</em></h1>
+  <p>10 domande, 2 minuti. Rispondi di pancia, non come pensi che "dovresti" rispondere.</p>
+</header>
+
+<style>
+.card{margin:24px 0 8px;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,32px);background:var(--bg);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;width:100%}
+.btn.red{background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:10px}
+.bar{height:4px;background:var(--soft);border-radius:4px;overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .35s ease}
+.q{font-size:clamp(26px,6.5vw,32px);margin-bottom:22px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;min-height:56px;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--ink)}
+.opt.sel{border-color:var(--red);background:var(--soft)}
+.nav{display:flex;gap:10px;margin-top:22px}
+.nav .btn{width:auto;flex:1}
+.back{background:none;border:0;color:var(--mute);font-size:14px;padding:10px 0;min-height:44px}
+.intro li{margin:6px 0}
+.intro ul{padding-left:20px;margin:0 0 24px;color:var(--mute)}
+.res-k{font-size:13px;color:var(--red);font-weight:600;margin-bottom:8px}
+.res h2{font-size:clamp(32px,8vw,42px);margin-bottom:14px}
+.res p{margin:0 0 14px}
+.gift{border:1px solid var(--line);border-radius:16px;padding:18px;margin:20px 0 0}
+.gk{font-size:13px;font-weight:600;color:var(--red);margin-bottom:6px}
+.gg{font-family:"Instrument Serif",Georgia,serif;font-size:22px;line-height:1.2;margin:0 0 14px!important}
+.play{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;background:var(--soft);color:var(--ink);text-decoration:none;font-weight:600}
+.play small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.pi{flex:none;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px}
+.play.todo .pi{background:var(--line);color:var(--mute)}
+.res .next{background:var(--soft);border-radius:14px;padding:16px 18px;margin:18px 0 22px}
+.res .next b{display:block;margin-bottom:4px}
+.stack{display:grid;gap:10px}
+.small{font-size:13px;color:var(--mute);text-align:center;margin-top:14px}
+.gate h2{font-size:clamp(28px,7vw,36px);margin-bottom:8px}
+.gate>p{color:var(--mute);margin:0 0 20px}
+.f{display:grid;gap:12px}
+.f label{display:grid;gap:6px;font-size:14px;font-weight:500}
+.f input[type=text],.f input[type=tel],.f input[type=email]{font:inherit;font-size:16px;min-height:50px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.f input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
+.ok{display:flex!important;grid-template-columns:none!important;align-items:flex-start;gap:10px!important;font-weight:400!important;font-size:13px!important;color:var(--mute)}
+.ok input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--red);flex:none}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:0}
+</style>
+<main class="wrap">
+  <section class="card" id="app" aria-live="polite">
+    <div class="intro">
+      <ul>
+        <li>Capisci se sei pronto/a a costruire qualcosa di tuo</li>
+        <li>Scopri cosa ti blocca davvero</li>
+        <li>Ricevi un consiglio concreto sul prossimo passo</li>
+      </ul>
+      <button class="btn red" id="start">Inizia il quiz</button>
+      <p class="small">Gratis. Alla fine ricevi il tuo risultato personale.</p>
+    </div>
+  </section>
+</main>
+
+<style>
+.test{padding:48px 0 24px}
+.test h2{font-size:clamp(30px,7vw,40px);margin-bottom:6px}
+.test .sub{color:var(--mute);margin:0 0 22px}
+.tl{display:grid;gap:12px}
+.t{background:var(--soft);border-radius:18px;padding:20px}
+.t p{margin:0 0 12px}
+.t .n{font-size:14px;font-weight:600}
+.t .r{font-size:13px;color:var(--mute);font-weight:400}
+.t.todo{border:1px dashed var(--red);background:transparent}
+.t.todo p{color:var(--red)}
+</style>
+<section class="wrap test" id="storie">
+  <h2>Chi ha iniziato prima di te</h2>
+  <p class="sub">Persone normali, con un lavoro normale, che a un certo punto hanno deciso di provarci.</p>
+  <div class="tl" id="tl"></div>
+</section>
+
+<style>
+.foot{padding:28px 0 48px;border-top:1px solid var(--line);margin-top:24px;font-size:13px;color:var(--mute)}
+.foot p{margin:0 0 8px}
+</style>
+<footer class="wrap foot">
+  <p>Questo quiz non è una valutazione professionale e non promette guadagni. I risultati di ognuno dipendono dal suo impegno, dal tempo che ci mette e da tanti altri fattori.</p>
+  <p>© Flavia Coman · Instagram @flaviacoman_</p>
+</footer>
+
+<script>
+{
+/* Dove arrivano i dati: un Google Form con 5 domande (Nome, Cognome, Telefono, Email, Risultato).
+   Compilare action e gli "entry.xxxx" di ogni campo. Finché è vuoto, il quiz funziona ma i dati non vengono salvati. */
+const FORM = {action:"https://docs.google.com/forms/d/e/1FAIpQLSeZXNWbnX7db1ROZKdpCzLQQoRA2ZwWIC_T2CFicgE-bJ6QWQ/formResponse", nome:"entry.2120730878", cognome:"entry.787523260", tel:"entry.1207463145", email:"entry.1832708341", risultato:"entry.1614098496"};
+const PRIVACY = ""; /* link all'informativa privacy */
+const IG = "https://ig.me/m/flaviacoman_";
+/* Link dei video regalo (YouTube, Instagram, Drive...). Finché sono vuoti si vede "Video in arrivo". */
+const VIDEO = {v1:"", v2:"", v3:""};
+
+/* Testimonianze: sostituire con testimonianze vere (nome, ruolo, frase). */
+const STORIE = [
+  {todo:true, testo:"Qui va la testimonianza vera n. 1: cosa faceva prima, cosa è cambiato.", nome:"Nome", ruolo:"es. impiegata, 27 anni"},
+  {todo:true, testo:"Qui va la testimonianza vera n. 2.", nome:"Nome", ruolo:"es. elettricista, 24 anni"},
+  {todo:true, testo:"Qui va la testimonianza vera n. 3.", nome:"Nome", ruolo:"es. studentessa che lavora"}
+];
+
+const Q = [
+  {q:"Domenica sera, ore 18. Come ti senti?", o:[["Tranquillo/a, il mio lavoro mi piace",0],["Un po' giù, ma è normale no?",1],["Ansia. Già penso al lunedì",3],["Penso a come uscirne",3]]},
+  {q:"Cosa ti pesa di più della tua situazione di oggi?", o:[["Niente di particolare",0],["I soldi che non bastano mai",2],["Il tempo che non è mio",3],["Fare la stessa cosa per i prossimi 40 anni",3]]},
+  {q:"Se domani avessi 2 ore libere in più al giorno, cosa faresti?", o:[["Divano e serie TV, me le merito",0],["Palestra, amici, mi rilasso",1],["Imparerei qualcosa di nuovo",2],["Inizierei a costruire qualcosa di mio",3]]},
+  {q:"Parlare con persone che non conosci ti viene…", o:[["Difficile, preferisco evitare",0],["Dipende dalla giornata",1],["Abbastanza naturale",2],["Facile, mi piace proprio",3]]},
+  {q:"Quando sbagli qualcosa di importante…", o:[["Mi blocco per giorni",0],["Ci sto male, poi riparto",2],["Cerco subito di capire cosa ho sbagliato",3],["Mi do la colpa e lascio perdere",0]]},
+  {q:"Hai mai provato a costruire qualcosa di tuo?", o:[["No, mai pensato",0],["Ci penso spesso, ma non ho mai iniziato",2],["Sì, ma ho mollato",2],["Sì, e ci sto ancora provando",3]]},
+  {q:"Quanto tempo potresti dedicarci ogni settimana, oltre al lavoro?", o:[["Zero, sono già al limite",0],["2-3 ore",1],["5-10 ore",2],["Tutto quello che serve",3]]},
+  {q:"Vendita, comunicazione, gestire le persone. Ti va di impararle?", o:[["Non fanno per me",0],["Forse, se servono",1],["Sì, mi incuriosiscono",2],["Sì, le voglio imparare a prescindere",3]]},
+  {q:"Se domani dicessi a casa \"voglio mettermi in proprio\", cosa ti direbbero?", o:[["Che sono pazzo/a",1],["Di tenermi stretto il posto fisso",1],["Mi sosterrebbero",2],["Non mi interessa, decido io",3]]},
+  {q:"Perché lo vorresti davvero?", o:[["Non so se lo voglio",0],["Per avere più soldi",1],["Per avere più tempo e libertà",3],["Per dimostrare a me stesso/a che ce la faccio",3]]}
+];
+
+const R = [
+  {min:0, k:"Il tuo profilo", t:"Per ora stai bene così", p:["E non c'è niente di male. Non tutti devono aprire un'attività domani, e chi ti mette fretta di solito ti sta vendendo qualcosa.","Però una cosa la può fare chiunque, anche chi sta bene dov'è: imparare a gestire i propri soldi. Perché se un giorno qualcosa cambia, vuoi essere tu a scegliere, non doverti adattare."], n:"Il tuo prossimo passo: imparare a far lavorare i tuoi soldi, anche partendo da poco.", g:"Non devi cambiare vita domani. Ma i tuoi soldi possono iniziare a lavorare da oggi.", vt:"Come iniziare a investire con 50 euro al mese", v:"v1", cta:"Seguimi su Instagram", url:"https://www.instagram.com/flaviacoman_/"},
+  {min:14, k:"Il tuo profilo", t:"La voglia c'è, dobbiamo lavorare sulla spinta", p:["Senti che qualcosa non torna, ma qualcosa ti tiene fermo/a: il tempo, la paura di sbagliare, il giudizio di chi hai intorno.","Lo capisco, ci sono passata anch'io. La buona notizia è che non devi stravolgere tutto domani: si parte piccoli, con un'ora al giorno."], n:"Il tuo prossimo passo: capire cosa ti blocca davvero. Nei prossimi giorni ti scrivo io e ne parliamo insieme, senza impegno.", g:"Non ti manca il coraggio, ti manca un punto di partenza.", vt:"Come ho superato le paure che hai anche tu", v:"v2", cta:"Oppure scrivimi tu su Instagram", url:IG},
+  {min:21, k:"Il tuo profilo", t:"Sei pronto/a a costruire qualcosa di tuo", p:["Bravissimo/a, sei esattamente il tipo di persona con cui amo lavorare.","Hai fame, hai voglia di imparare e hai già capito che lavorare otto ore per quarant'anni non è l'unica strada.","Ti manca solo una cosa: un punto di partenza chiaro e qualcuno che ti dica le cose come stanno, anche le parti difficili."], n:"Il tuo prossimo passo: ti contatto io entro 48 ore per capire insieme da dove partire.", g:"Intanto, ecco il primo regalo per te.", vt:"Come iniziare nel business", v:"v3", cta:"Non vuoi aspettare? Scrivimi su Instagram", url:IG}
+];
+
+const app = document.getElementById("app");
+let i = 0, ans = [];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function ask(){
+  const it = Q[i];
+  app.innerHTML = `
+    <div class="meta"><span>Domanda ${i+1} di ${Q.length}</span><span>${Math.round(i/Q.length*100)}%</span></div>
+    <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+    <h2 class="q">${it.q}</h2>
+    <div class="opts">${it.o.map((o,j)=>`<button class="opt${ans[i]===j?" sel":""}" data-j="${j}">${o[0]}</button>`).join("")}</div>
+    ${i>0?'<div class="nav"><button class="back" id="back">← Indietro</button></div>':""}`;
+  app.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => {
+    ans[i] = +b.dataset.j;
+    b.classList.add("sel");
+    setTimeout(() => { i++; i < Q.length ? ask() : gate(); }, 220);
+  }));
+  const bk = document.getElementById("back");
+  if (bk) bk.addEventListener("click", () => { i--; ask(); });
+}
+
+const pick = () => { const s = ans.reduce((t,j,k) => t + Q[k].o[j][1], 0); return [...R].reverse().find(x => s >= x.min); };
+
+function gate(){
+  app.innerHTML = `
+    <div class="gate">
+      <div class="bar"><i style="width:100%"></i></div>
+      <h2>Il tuo risultato è pronto</h2>
+      <p>Lasciami i tuoi dati per vederlo. Ti scrivo io con il consiglio giusto per te.</p>
+      <form class="f" id="lead" novalidate>
+        <div class="two">
+          <label>Nome<input type="text" id="nome" autocomplete="given-name" required></label>
+          <label>Cognome<input type="text" id="cognome" autocomplete="family-name" required></label>
+        </div>
+        <label>Numero di telefono<input type="tel" id="tel" autocomplete="tel" inputmode="tel" placeholder="+39" required></label>
+        <label>Email<input type="email" id="email" autocomplete="email" required></label>
+        <label class="ok"><input type="checkbox" id="ok"><span>Acconsento al trattamento dei miei dati per essere ricontattato/a da Flavia Coman${PRIVACY?` (<a href="${PRIVACY}" target="_blank" rel="noopener">informativa privacy</a>)`:""}.</span></label>
+        <p class="err" id="err"></p>
+        <button class="btn red" type="submit" id="go">Vedi il mio risultato</button>
+      </form>
+    </div>`;
+  document.getElementById("lead").addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const d = {nome:v("nome"), cognome:v("cognome"), tel:v("tel"), email:v("email")};
+    const err = document.getElementById("err");
+    if (!d.nome || !d.cognome) return err.textContent = "Inserisci nome e cognome.";
+    if (d.tel.replace(/\D/g,"").length < 8) return err.textContent = "Controlla il numero di telefono.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return err.textContent = "Controlla l'email.";
+    if (!document.getElementById("ok").checked) return err.textContent = "Serve il consenso per mostrarti il risultato.";
+    err.textContent = "";
+    const go = document.getElementById("go"); go.disabled = true; go.textContent = "Un attimo…";
+    await send(d, pick().t);
+    result();
+  });
+}
+
+async function send(d, ris){
+  if (!FORM.action) return;
+  const b = new URLSearchParams();
+  b.append(FORM.nome, d.nome); b.append(FORM.cognome, d.cognome);
+  b.append(FORM.tel, d.tel); b.append(FORM.email, d.email); b.append(FORM.risultato, ris);
+  try { await fetch(FORM.action, {method:"POST", mode:"no-cors", body:b}); } catch(_) {}
+}
+
+function result(){
+  const r = pick();
+  app.innerHTML = `
+    <div class="res">
+      <div class="res-k">${r.k}</div>
+      <h2>${r.t}</h2>
+      ${r.p.map(x=>`<p>${x}</p>`).join("")}
+      <div class="gift">
+        <div class="gk">Il tuo regalo</div>
+        <p class="gg">${r.g}</p>
+        ${VIDEO[r.v]
+          ? `<a class="play" href="${VIDEO[r.v]}" target="_blank" rel="noopener"><span class="pi">▶</span><span>${r.vt}</span></a>`
+          : `<div class="play todo"><span class="pi">▶</span><span>${r.vt}<small>Video in arrivo</small></span></div>`}
+      </div>
+      <div class="next"><b>Prossimo passo</b>${r.n}</div>
+      <div class="stack">
+        <a class="btn red" href="${r.url}" target="_blank" rel="noopener">${r.cta}</a>
+        <button class="btn ghost" id="again">Rifai il quiz</button>
+      </div>
+    </div>`;
+  document.getElementById("again").addEventListener("click", () => { i = 0; ans = []; ask(); });
+  app.scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+document.getElementById("start").addEventListener("click", ask);
+
+document.getElementById("tl").innerHTML = STORIE.map(s => `
+  <figure class="t${s.todo?" todo":""}" style="margin:0">
+    <p>“${esc(s.testo)}”</p>
+    <figcaption class="n">${esc(s.nome)} <span class="r">· ${esc(s.ruolo)}</span></figcaption>
+  </figure>`).join("");
+if (STORIE.every(s => s.todo)) document.getElementById("storie").hidden = true;
+}
+</script>
+</body>
+</html>
